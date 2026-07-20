@@ -32,9 +32,12 @@ publish-pypi:
   script:
     - pip install --upgrade pip twine
     - |
+      echo "Panjang token yang diterima job: ${#PYPI_API_TOKEN} karakter (0 = variabel tidak sampai ke job)"
       if [ -z "$PYPI_API_TOKEN" ]; then
-        echo "ERROR: PYPI_API_TOKEN belum diset. Tambahkan di Settings > CI/CD > Variables."
-        echo "Jika branch 'main' protected, centang juga 'Protected' pada variabel tsb."
+        echo "ERROR: PYPI_API_TOKEN kosong di job ini."
+        echo " -> Settings > CI/CD > Variables: pastikan variabel 'PYPI_API_TOKEN' ada di project ini."
+        echo " -> Jika variabel dicentang 'Protected' tapi branch 'main' TIDAK protected, hilangkan centang Protected."
+        echo " -> Pastikan Environment scope = All, lalu jalankan pipeline BARU."
         exit 1
       fi
     - python -m twine upload --non-interactive --skip-existing dist/*
