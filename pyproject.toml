@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bpmn2pnml-ltl-analyzer"
+version = "0.1.0"
+description = "Unified library: parse multi-format BPMN → convert to PNML (Petri Net) → LTL deadlock/livelock analysis with cross-representation consistency checking"
+readme = "READMEpypi.md"
+authors = [
+  { name = "Lalu Aldo", email = "lalualdo@gmail.com" }
+]
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = [
+  "bpmn", "petri-net", "pnml", "ltl", "temporal-logic",
+  "formal-verification", "deadlock", "livelock", "process-mining", "xpdl", "vdx"
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+# Dependency inti library (otomatis terinstall saat pip install)
+dependencies = [
+  "jsonschema>=4.0.0",
+  "lxml>=4.9.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "black",
+  "flake8",
+]
+
+[project.urls]
+Homepage = "https://github.com/lalualdo/bpmn2pnml-ltl-analyzer"
+Source = "https://github.com/lalualdo/bpmn2pnml-ltl-analyzer"
+Documentation = "https://github.com/lalualdo/bpmn2pnml-ltl-analyzer#readme"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"bpmn_multiformat.core.standardizer" = ["*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
