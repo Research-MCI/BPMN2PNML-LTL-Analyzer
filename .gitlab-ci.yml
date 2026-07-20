@@ -26,9 +26,18 @@ publish-pypi:
   image: python:3.11
   tags:
     - docker   # pastikan pakai runner docker
+  variables:
+    TWINE_USERNAME: __token__
+    TWINE_PASSWORD: $PYPI_API_TOKEN   # set di Settings > CI/CD > Variables (nilai token pypi-...)
   script:
     - pip install --upgrade pip twine
-    - python -m twine upload dist/* -u __token__ -p $PYPI_API_TOKEN
+    - |
+      if [ -z "$PYPI_API_TOKEN" ]; then
+        echo "ERROR: PYPI_API_TOKEN belum diset. Tambahkan di Settings > CI/CD > Variables."
+        echo "Jika branch 'main' protected, centang juga 'Protected' pada variabel tsb."
+        exit 1
+      fi
+    - python -m twine upload --non-interactive --skip-existing dist/*
   only:
     - main  # atau branch/tag rilis
   dependencies:
